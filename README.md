@@ -13,9 +13,13 @@ I’m Sajjad Oboodi. This is where I’ll share the code I write during **MCI Ac
 
 <img src="assets/readme/levels.gif" width="100%" alt="Bootcamp map: ten levels, from week 01 to week 10">
 
-**Level 01 · First upload pending** — No exercises are available yet. I’ll link each week’s code here as I publish it.
+### Level 01 · Week 1 — In progress
 
-<!-- Replace the status above with links to weekly folders as they land. -->
+This week covers:
+
+- Fundamentals of AI engineering
+- Software engineering principles for AI projects
+
 
 ## Press start
 
@@ -36,6 +40,10 @@ Open the [file browser](https://github.com/Sajjadoboodi/AI-Engineer/tree/main) o
 </details>
 
 ---
+
+## Intro
+
+*Coming soon.*
 
 <p align="center">
   <strong>Player 01</strong> &nbsp; <a href="https://github.com/Sajjadoboodi">Sajjad Oboodi</a> &nbsp; · &nbsp; <a href="#top">↑ Back to top</a>
