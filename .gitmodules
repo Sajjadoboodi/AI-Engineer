@@ -1,0 +1,3 @@
+[submodule "week-01-mentor-workshop"]
+	path = Week-01/se-for-ai-workshop
+	url = https://github.com/pjsofts/se-for-ai-workshop.git
