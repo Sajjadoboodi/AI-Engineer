@@ -1,24 +1,33 @@
 """Make a real Responses API tool call (requires the OpenAI Python SDK and API key)."""
 
 import json
+import os
+from pathlib import Path
 
 from agent import TOOL_SCHEMAS, execute_tool
 
-MODEL = "gpt-4.1-mini"
 MAX_TOOL_ROUNDS = 4
 
 
 def main():
     try:
         from openai import OpenAI
+        from dotenv import load_dotenv
     except ImportError as error:
         raise SystemExit(
-            "Install the OpenAI Python SDK first: python -m pip install openai"
+            "Install the required packages first: python -m pip install openai python-dotenv"
         ) from error
 
-    client = OpenAI()
+    load_dotenv(Path(__file__).with_name(".env"))
+    api_key = os.getenv("LLM_API_KEY")
+    if not api_key:
+        raise SystemExit("Set LLM_API_KEY in Week-01/Exercises/ai-agent/.env before running this example.")
+
+    model = os.getenv("LLM_MODEL", "gpt-4.1-mini")
+    base_url = os.getenv("LLM_BASE_URL") or None
+    client = OpenAI(api_key=api_key, base_url=base_url)
     response = client.responses.create(
-        model=MODEL,
+        model=model,
         instructions=(
             "You are a careful order-support assistant. Use get_order_status for "
             "order questions. Never invent an order status or delivery date."
@@ -46,7 +55,7 @@ def main():
             )
 
         response = client.responses.create(
-            model=MODEL,
+            model=model,
             previous_response_id=response.id,
             input=outputs,
             tools=TOOL_SCHEMAS,

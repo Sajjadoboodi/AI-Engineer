@@ -47,16 +47,23 @@ package.
 
 ## Try the Responses API SDK example
 
-Install the OpenAI Python SDK and set `OPENAI_API_KEY` in your environment.
-Then run:
+Install the OpenAI Python SDK and dotenv loader:
+
+```powershell
+python -m pip install openai python-dotenv
+Copy-Item .env.example .env
+```
+
+Set `LLM_API_KEY`, `LLM_MODEL`, and `LLM_BASE_URL` in `.env`, then run:
 
 ```powershell
 python responses_api_example.py
 ```
 
-This makes a real API request and may incur usage charges. The example uses
-`gpt-4.1-mini`; change `MODEL` if that model is not enabled for your account.
-It sends fictional order IDs only. Never put API keys in source files.
+`LLM_BASE_URL` should be the API base URL for your provider; leave it empty to
+use OpenAI's default URL. The example defaults `LLM_MODEL` to `gpt-4.1-mini`
+when it is not set. This makes a real API request and may incur usage charges.
+It sends fictional order IDs only. Keep `.env` private; it is ignored by Git.
 
 ## Tool design: broad vs. specific
 
