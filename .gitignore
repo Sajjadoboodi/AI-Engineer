@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# AI Agent exercise-local directories
+/Week-01/Exercises/ai-agent/Test/
+/Week-01/Exercises/ai-agent/tests/
