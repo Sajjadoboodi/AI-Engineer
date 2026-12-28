@@ -225,3 +225,4 @@ __marimo__/
 # AI Agent exercise-local directories
 /Week-01/Exercises/ai-agent/Test/
 /Week-01/Exercises/ai-agent/tests/
+.vscode/
