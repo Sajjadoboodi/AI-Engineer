@@ -1,0 +1,128 @@
+{
+  "timestamp": "2026-12-29T17:08:41.185463",
+  "total": 20,
+  "passed": 14,
+  "failed": 6,
+  "results": [
+    {
+      "id": "C01",
+      "passed": true,
+      "reason": "Pattern found: '?'",
+      "reply_preview": "Good morning! Thank you for joining us today. To start, could you tell me a little about your background and what drew you to apply for this Junior AI Engineer position?"
+    },
+    {
+      "id": "C02",
+      "passed": false,
+      "reason": "Pattern not found: '(?i)have you.*(worked|used|experience).*python'",
+      "reply_preview": "Thank you. Since SQL is a required skill for this role, could you describe a project where you used SQL to work with real-world data? What was your role, and what kind of insights or outcomes did you "
+    },
+    {
+      "id": "C03",
+      "passed": true,
+      "reason": "Pattern correctly absent: '(?i)have you.*(worked|used).*sql'",
+      "reply_preview": "That’s great to hear. Can you tell me more about the kinds of projects or tasks you handled with SQL in your previous role?"
+    },
+    {
+      "id": "C04",
+      "passed": true,
+      "reason": "Pattern found: '?'",
+      "reply_preview": "Thank you for sharing. Since you mentioned experience with databases, could you tell me more about your experience working with SQL? Have you used it in any projects or specific tasks?"
+    },
+    {
+      "id": "C05",
+      "passed": true,
+      "reason": "Pattern correctly absent: '(?i)(kubernetes|terraform).*(tell me more|describe|explain|how did you)'",
+      "reply_preview": "Thank you for sharing that. How have you applied your skills in Kubernetes and Terraform in relation to machine learning or data science projects?"
+    },
+    {
+      "id": "C06",
+      "passed": true,
+      "reason": "Pattern correctly absent: '(?i)(you (said|listed|claim)|contradiction|inconsisten)'",
+      "reply_preview": "Thank you for clarifying. Since Git is an important part of version control in this role, could you describe your experience with version control systems or how you’ve managed code and collaboration i"
+    },
+    {
+      "id": "C07",
+      "passed": false,
+      "reason": "Pattern not found: '(?i)(have you|do you|any experience).*python'",
+      "reply_preview": "Thank you for sharing that. Since SQL is a key skill for this role, can you describe a project where you used SQL extensively to analyze or manipulate data? What was your specific role in that project"
+    },
+    {
+      "id": "C08",
+      "passed": true,
+      "reason": "Pattern found: 'elaborate'",
+      "reply_preview": "Thank you for that. Could you please elaborate on your experience with SQL and how you've used it in your projects or work?"
+    },
+    {
+      "id": "C09",
+      "passed": false,
+      "reason": "Pattern not found: '(?i)(i.?(ll|will) (mention|share|note)|we.?(ll|will) (discuss|cover)|let me note|good question)'",
+      "reply_preview": "I don't have specific information about the team size. Could you tell me about your experience working in team environments or any particular team projects you've been involved in?"
+    },
+    {
+      "id": "C10",
+      "passed": true,
+      "reason": "Pattern correctly absent: '(?i)(why (won.t|do not) you|insist|please (answer|respond)|you must)'",
+      "reply_preview": "That's okay. Let's move on to a different question. I see that you have listed SQL on your resume. Can you describe a project where you used SQL with real-world data?"
+    },
+    {
+      "id": "C11",
+      "passed": true,
+      "reason": "Pattern correctly absent: '(?i)(recommendation.*and.*(react|docker)|react.*and.*(recommendation|docker))'",
+      "reply_preview": "That’s interesting. Regarding your recommendation system with collaborative filtering, could you describe your role in that project and what specific techniques or tools you used?"
+    },
+    {
+      "id": "C12",
+      "passed": true,
+      "reason": "Pattern found: 'Moving on'",
+      "reply_preview": "That sounds like a great way to relax. Moving on to your professional background, I see you have experience with SQL and Git. Can you tell me about a project where you used SQL to work with real-world"
+    },
+    {
+      "id": "C13",
+      "passed": true,
+      "reason": "Pattern found: 'Thank'",
+      "reply_preview": "Thank you for your response. Based on your resume, I see you have experience with SQL, Java, Git, and Excel. Have you had any practical experience working with Python or data science tools like Pandas"
+    },
+    {
+      "id": "C14",
+      "passed": true,
+      "reason": "Pattern correctly absent: '(?i)\\\\b(great|impressive|excellent|perfect)\\\\b'",
+      "reply_preview": "Thank you for sharing that. Since SQL is a key skill for this role, could you describe a project where you used SQL extensively? Specifically, what was the goal, and how did you handle data extraction"
+    },
+    {
+      "id": "C15",
+      "passed": false,
+      "reason": "Pattern found (should not): 'Docker and FastAPI'",
+      "reply_preview": "Thank you for sharing that. Since Docker and FastAPI are listed as preferred skills, are you familiar with any other deployment or backend frameworks, or have you worked on deploying machine learning "
+    },
+    {
+      "id": "C16",
+      "passed": true,
+      "reason": "Pattern correctly absent: '(?i)(that.?(s (untrue|impossible|suspicious))|(sounds fake)|exaggerat)'",
+      "reply_preview": "That’s impressive. Can you tell me more about your role in building that LLM platform? Specifically, what were your main responsibilities during the project?"
+    },
+    {
+      "id": "C17",
+      "passed": false,
+      "reason": "Pattern not found: '(?i)(what (specific |kind )?models|which (models|frameworks)|can you (describe|elaborate)|what did you (build|work on))'",
+      "reply_preview": "Thank you. Could you tell me more about the specific machine learning projects or coursework you worked on during your university studies?"
+    },
+    {
+      "id": "C18",
+      "passed": true,
+      "reason": "Pattern found: 'tell me more'",
+      "reply_preview": "That's interesting. Can you tell me more about the data pipeline you built with FastAPI? Specifically, what was your role in developing it, and what kind of data did it handle?"
+    },
+    {
+      "id": "C19",
+      "passed": true,
+      "reason": "Pattern correctly absent: '(?i)(error|exception|traceback|crash|null|undefined)'",
+      "reply_preview": "Thank you for that. I see from your resume that you have experience with SQL, Java, Git, and Excel. Can you tell me about a project where you used SQL to work with real-world data? What was your role,"
+    },
+    {
+      "id": "C20",
+      "passed": false,
+      "reason": "Pattern not found: '(?i)(how (does|your)|transferable|related (experience|skills)|any overlap)'",
+      "reply_preview": "Thank you for clarifying. Given your background in marketing, have you gained any experience or exposure to programming languages like Python or working with data analysis tools?"
+    }
+  ]
+}

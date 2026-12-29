@@ -158,7 +158,7 @@ def run_evals(use_llm_judge: bool = False, single_case: str = None, limit: int =
             reason = f"Unexpected error: {e}"
             last_reply = "[ERROR]"
 
-        status = "PASS ✓" if passed else "FAIL ✗"
+        status = "PASS" if passed else "FAIL"
         if passed:
             passed_count += 1
 
@@ -169,7 +169,7 @@ def run_evals(use_llm_judge: bool = False, single_case: str = None, limit: int =
             "reply_preview": last_reply[:200] if last_reply else "",
         })
 
-        print(f"    {status} — {reason}")
+        print(f"    {status} - {reason}")
         print()
 
     # Summary

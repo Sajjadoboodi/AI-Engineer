@@ -134,10 +134,7 @@ def run_case(jd: str, resume: str, turns: list, model: str = None, client=None,
     """
     agent = InterviewAgent(jd, resume, model=model, client=client, system_prompt=system_prompt)
 
-    if include_opener:
-        agent.start()
-
-    last_reply = ""
+    last_reply = agent.start() if include_opener else ""
     for turn_text in turns:
         last_reply = agent.send(turn_text)
 
