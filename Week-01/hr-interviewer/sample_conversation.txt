@@ -1,0 +1,21 @@
+assistant: Good morning, Sajjad. Thank you for joining the interview today. To start, could you tell me a little about your background and what drew you to apply for this Junior AI Engineer role?
+
+user: Good morning, and thank you for having me. I have a master’s degree in electrical engineering from Shahid Beheshti University. My engineering background taught me to approach problems systematically, and I’ve applied that mindset to Python projects in machine learning and natural language processing, particularly with Persian text. What drew me to this role was the chance to apply what I’ve learned to real problems. I especially enjoy comparing different approaches and understanding why one works better than another. I’m looking forward to contributing to a team while learning how AI systems are built and maintained in practice.
+
+assistant: Thank you for sharing that, Sajjad. You mentioned experience with Python projects in machine learning and NLP, especially with Persian text. Could you tell me more about a specific project where you applied machine learning techniques? What was your role, and what tools or frameworks did you use?
+
+user: One project I worked on was Persian text classification. I wanted to see which of two text representations, FastText or Tooka-SBERT, worked better for the same classification task.
+
+I handled the workflow from preprocessing to evaluation. I cleaned and normalized the Persian text in Python using Hazm and regular expressions, then generated embeddings with each model. I used scikit-learn and cuML to train and evaluate Random Forest classifiers and compared their accuracy.
+
+I used the same classification approach for both sets of embeddings so I could focus the comparison on how the text was represented.
+
+assistant: That’s a clear and detailed explanation. Regarding the embeddings you generated with FastText and Tooka-SBERT, which framework did you use to create those models? Also, did you fine-tune any models, or did you use pre-trained embeddings?
+
+user: I didn’t train the embedding models from scratch or fine-tune them. I used a pre-trained FastText model through the `fasttext` library and a pre-trained Tooka-SBERT model through `sentence-transformers` to generate the embeddings. The model I trained was the Random Forest classifier. My goal was to compare how well the two pre-trained representations worked on the same Persian text classification task.
+
+assistant: Thank you for clarifying. Moving on, you mentioned using scikit-learn and cuML for training classifiers. Have you worked with deploying machine learning models in a production environment before? If so, could you describe the setup and any challenges you faced?
+
+user: I haven’t deployed a machine learning model to production yet. In my Persian text classification project, I focused on preprocessing, training, and evaluation. I’ve also used a REST API to integrate GPT into a text-processing project, but that was using an existing service rather than deploying a model myself. I’d like to build on that experience by learning how to serve and monitor models in production.
+
+assistant: Understood. Since deployment experience is an area you're interested in developing, do you have familiarity with tools like FastAPI for serving models? If not, would you like to discuss how you might approach deploying a machine learning model using FastAPI?

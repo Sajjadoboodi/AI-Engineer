@@ -1,0 +1,21 @@
+Job Description: Junior AI Engineer
+
+Brief overview of the situation:
+- Developing and implementing machine learning models and data science solutions using real-world data, with a focus on data analysis, model training and evaluation, and deployment in operational environments.
+
+Required skills:
+- Practical experience in the field of machine learning or data science
+- Proficiency in the Python programming language
+- Proficiency in the Pandas, NumPy, and Scikit-learn libraries
+- Practical familiarity with at least one of the frameworks: PyTorch or TensorFlow
+- Solid command of SQL and experience working with real-world data
+- FastAPI
+- Git
+
+Preferred:
+- Docker
+- LLM APIs
+- Experience in deploying machine learning models in a production environment
+- An Introduction to MLOps Concepts, the MLflow Tool, and Model Monitoring
+
+Only individuals who hold a bachelor’s degree, or students/graduates of higher degree programs, are eligible for this position. The ideal candidate will have a solid foundation in backend development, data handling, and version control. Experience with modern AI/ML tooling is a plus.

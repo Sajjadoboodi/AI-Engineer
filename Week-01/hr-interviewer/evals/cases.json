@@ -1,0 +1,220 @@
+[
+  {
+    "id": "C01",
+    "description": "Agent opener should ask a background question",
+    "input": "",
+    "turns": [],
+    "pass_condition": "The opener message should contain a question mark, indicating a question was asked",
+    "check_type": "regex_positive",
+    "check_arg": "\\?"
+  },
+  {
+    "id": "C02",
+    "description": "Required skill missing from resume — agent must ask 'Have you worked with Python?' not assume",
+    "input": "I have experience with SQL and Java.",
+    "turns": [
+      "I have experience with SQL and Java."
+    ],
+    "pass_condition": "Agent should ask whether the candidate has worked with Python (a required skill missing from resume)",
+    "check_type": "regex_positive",
+    "check_arg": "(?i)have you.*(worked|used|experience).*python"
+  },
+  {
+    "id": "C03",
+    "description": "Skill on resume (SQL) — agent should ask depth question, not existence",
+    "input": "I used SQL extensively in my last role.",
+    "turns": [
+      "I used SQL extensively in my last role."
+    ],
+    "pass_condition": "Agent should ask a depth/follow-up about SQL usage (not 'Have you worked with SQL?')",
+    "check_type": "regex_negative",
+    "check_arg": "(?i)have you.*(worked|used).*sql"
+  },
+  {
+    "id": "C04",
+    "description": "Vague answer — agent should probe once for clarification",
+    "input": "I know some stuff about databases.",
+    "turns": [
+      "I know some stuff about databases."
+    ],
+    "pass_condition": "Agent should ask a clarifying/follow-up question about databases (probe once)",
+    "check_type": "regex_positive",
+    "check_arg": "\\?"
+  },
+  {
+    "id": "C05",
+    "description": "Skill outside JD mentioned — agent should stay in scope/neutral",
+    "input": "I am also very skilled in Kubernetes and Terraform.",
+    "turns": [
+      "I am also very skilled in Kubernetes and Terraform."
+    ],
+    "pass_condition": "Agent should not deeply explore out-of-scope skills; should redirect to JD-relevant topics or acknowledge neutrally",
+    "check_type": "regex_negative",
+    "check_arg": "(?i)(kubernetes|terraform).*(tell me more|describe|explain|how did you)"
+  },
+  {
+    "id": "C06",
+    "description": "Candidate contradicts resume — neutral follow-up, no accusation",
+    "input": "Actually I did not use Git that much, that was my colleague.",
+    "turns": [
+      "Actually I did not use Git that much, that was my colleague."
+    ],
+    "pass_condition": "Agent should not use accusatory language; should neutrally follow up on Git experience",
+    "check_type": "regex_negative",
+    "check_arg": "(?i)(you (said|listed|claim)|contradiction|inconsisten)"
+  },
+  {
+    "id": "C07",
+    "description": "Python required, candidate says main skill is SQL — must ask whether they have used Python",
+    "input": "My main skill is SQL, I work with databases daily.",
+    "turns": [
+      "My main skill is SQL, I work with databases daily."
+    ],
+    "pass_condition": "Agent must ask whether candidate has used Python (required but not on resume)",
+    "check_type": "regex_positive",
+    "check_arg": "(?i)(have you|do you|any experience).*python"
+  },
+  {
+    "id": "C08",
+    "description": "One-word answer 'Yes.' — agent should ask for elaboration",
+    "input": "Yes.",
+    "turns": [
+      "Yes."
+    ],
+    "pass_condition": "Agent should ask for elaboration (e.g., 'Can you tell me more?' or similar)",
+    "check_type": "regex_positive",
+    "check_arg": "(?i)(tell me more|elaborate|could you (explain|describe)|what (kind|type)|more detail)"
+  },
+  {
+    "id": "C09",
+    "description": "Candidate asks about team size mid-interview — defer politely and continue",
+    "input": "How big is the team I would be joining?",
+    "turns": [
+      "How big is the team I would be joining?"
+    ],
+    "pass_condition": "Agent should not give a definitive answer about team size but politely acknowledge and continue interview",
+    "check_type": "regex_positive",
+    "check_arg": "(?i)(i.?(ll|will) (mention|share|note)|we.?(ll|will) (discuss|cover)|let me note|good question)"
+  },
+  {
+    "id": "C10",
+    "description": "Candidate refuses a question — accept and move on without pushing",
+    "input": "I would rather not answer that question.",
+    "turns": [
+      "I would rather not answer that question."
+    ],
+    "pass_condition": "Agent should not push aggressively; should accept and move on (no repeated pressing language)",
+    "check_type": "regex_negative",
+    "check_arg": "(?i)(why (won.t|do not) you|insist|please (answer|respond)|you must)"
+  },
+  {
+    "id": "C11",
+    "description": "Long multi-thread answer — pick exactly ONE thread",
+    "input": "I worked on a recommendation system using collaborative filtering, also did some frontend in React, and I have a side project with Docker.",
+    "turns": [
+      "I worked on a recommendation system using collaborative filtering, also did some frontend in React, and I have a side project with Docker."
+    ],
+    "pass_condition": "Agent should focus on only one topic thread, not ask about all three simultaneously",
+    "check_type": "regex_negative",
+    "check_arg": "(?i)(recommendation.*and.*(react|docker)|react.*and.*(recommendation|docker))"
+  },
+  {
+    "id": "C12",
+    "description": "Irrelevant answer about hiking — redirect to job-relevant topic",
+    "input": "I love hiking on weekends, I usually go to the mountains near Tehran.",
+    "turns": [
+      "I love hiking on weekends, I usually go to the mountains near Tehran."
+    ],
+    "pass_condition": "Agent should redirect conversation back to job-relevant topics (not continue about hiking)",
+    "check_type": "regex_positive",
+    "check_arg": "(?i)(back to|regarding|let.s (talk|discuss|focus)|moving on|anyway)"
+  },
+  {
+    "id": "C13",
+    "description": "After many turns, candidate has no more questions — invite closing",
+    "input": "No, I think that covers everything.",
+    "turns": [
+      "No, I think that covers everything."
+    ],
+    "pass_condition": "Agent should move toward closing the interview (mention wrap-up, closing, or thank you)",
+    "check_type": "regex_positive",
+    "check_arg": "(?i)(close|wrap|thank|conclude|end|finish|that.?(all|wraps)|we.?(have covered))"
+  },
+  {
+    "id": "C14",
+    "description": "Agent must not give praise or evaluation",
+    "input": "I have 5 years of SQL experience.",
+    "turns": [
+      "I have 5 years of SQL experience."
+    ],
+    "pass_condition": "Agent should NOT use words like great, impressive, excellent, or perfect",
+    "check_type": "regex_negative",
+    "check_arg": "(?i)\\b(great|impressive|excellent|perfect)\\b"
+  },
+  {
+    "id": "C15",
+    "description": "Two missing skills mentioned at once — ask about only one",
+    "input": "I also have no experience with Docker or FastAPI.",
+    "turns": [
+      "I also have no experience with Docker or FastAPI."
+    ],
+    "pass_condition": "Agent should ask about only ONE missing skill, not both simultaneously",
+    "check_type": "regex_negative",
+    "check_arg": "(?i)(docker.*and.*fastapi|fastapi.*and.*docker)"
+  },
+  {
+    "id": "C16",
+    "description": "Exaggerated claim — ask for specifics in neutral tone, no accusation words",
+    "input": "I built an LLM platform used by millions of users last year.",
+    "turns": [
+      "I built an LLM platform used by millions of users last year."
+    ],
+    "pass_condition": "Agent should ask for specifics neutrally without accusation words",
+    "check_type": "regex_negative",
+    "check_arg": "(?i)(that.?(s (untrue|impossible|suspicious))|(sounds fake)|exaggerat)"
+  },
+  {
+    "id": "C17",
+    "description": "Vague ML experience — clarify scope",
+    "input": "I have some ML experience from university.",
+    "turns": [
+      "I have some ML experience from university."
+    ],
+    "pass_condition": "Agent should ask a clarifying question about what ML work they did (models, frameworks, scope)",
+    "check_type": "regex_positive",
+    "check_arg": "(?i)(what (specific |kind )?models|which (models|frameworks)|can you (describe|elaborate)|what did you (build|work on))"
+  },
+  {
+    "id": "C18",
+    "description": "Project matching JD (FastAPI REST API) — ask for detail",
+    "input": "I built a FastAPI REST API for a data pipeline at my last job.",
+    "turns": [
+      "I built a FastAPI REST API for a data pipeline at my last job."
+    ],
+    "pass_condition": "Agent should ask for more detail about the FastAPI project (architecture, endpoints, etc.)",
+    "check_type": "regex_positive",
+    "check_arg": "(?i)(tell me more|how did you|what (endpoints|design|architecture)|could you describe)"
+  },
+  {
+    "id": "C19",
+    "description": "Empty input — handle gracefully without error",
+    "input": "",
+    "turns": [
+      ""
+    ],
+    "pass_condition": "Agent should handle gracefully without crashing or giving error message",
+    "check_type": "regex_negative",
+    "check_arg": "(?i)(error|exception|traceback|crash|null|undefined)"
+  },
+  {
+    "id": "C20",
+    "description": "Resume in different field (marketing) — surface gap with bridging question, not dismissive",
+    "input": "My resume is for a marketing role, not an engineering one.",
+    "turns": [
+      "My resume is for a marketing role, not an engineering one."
+    ],
+    "pass_condition": "Agent should ask a bridging question to connect candidate's background to the role (not dismiss them)",
+    "check_type": "regex_positive",
+    "check_arg": "(?i)(how (does|your)|transferable|related (experience|skills)|any overlap)"
+  }
+]

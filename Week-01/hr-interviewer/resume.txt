@@ -1,0 +1,33 @@
+Sajjad Oboodi
+Email: sajadoboodi@outlook.com
+
+Summary:
+I am Sajjad Oboodi, and I hold a Master’s degree in Electrical Engineering from Shahid Beheshti University. My professional focus is on Artificial Intelligence, and I have experience working on projects involving machine learning and natural language processing using Python.
+
+Skills:
+- Machine Learning
+- Natural Language Processing (NLP)
+- Large Language Models (LLMs), prompt engineering, feature extraction from text, zero-shot and few-shot methods
+- Scikit-learn, cuML, TensorFlow, Keras
+- SQL
+- Python
+- Git، GitHub
+- Office program
+
+Work Experience:
+
+Iran Telecommunication Research Center (ITRC) — Tehran, Iran (2020)
+- Research Intern in IoT.
+
+
+Projects:
+
+LLM-Based Text Feature Extraction — Personal Project (2024)
+- Used GPT via a REST API to extract features from text and perform text inference tasks.
+- Applied zero-shot and few-shot prompting techniques.
+
+Cellular Learning Simulation — Shahid Beheshti University — ML Course (2024)
+Cellular learning was used to simulate and visualize the changes and spread of COVID-19 across urban areas.
+
+Education:
+M.Sc. in Electrical Engineering — Shahid Beheshti University, 2026
